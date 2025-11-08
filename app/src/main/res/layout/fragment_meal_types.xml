@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_white"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- Step Title -->
+        <TextView
+            android:id="@+id/step_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Meal Types You Enjoy"
+            android:textSize="24sp"
+            android:textColor="@color/text_dark"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Step Description -->
+        <TextView
+            android:id="@+id/step_description"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Select the types of meals you're interested in. Choose at least one to continue."
+            android:textSize="16sp"
+            android:textColor="@color/text_gray"
+            android:fontFamily="sans-serif"
+            android:gravity="center"
+            android:layout_marginBottom="32dp"
+            android:lineSpacingExtra="4dp" />
+
+        <!-- Validation Message -->
+        <TextView
+            android:id="@+id/validation_message"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Please select at least one meal type to continue"
+            android:textSize="14sp"
+            android:textColor="@color/error_red"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:layout_marginBottom="24dp"
+            android:background="@drawable/background_error_message"
+            android:padding="12dp"
+            android:visibility="gone" />
+
+        <!-- Meal Types RecyclerView -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/meal_types_recycler_view"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false"
+            app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+            app:spanCount="2" />
+
+    </LinearLayout>
+
+</ScrollView>

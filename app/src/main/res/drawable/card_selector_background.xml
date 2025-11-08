@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    
+    <!-- Selected State -->
+    <item android:state_selected="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/primary_orange" />
+            <corners android:radius="12dp" />
+            <stroke 
+                android:width="3dp" 
+                android:color="@color/primary_orange_dark" />
+        </shape>
+    </item>
+    
+    <!-- Pressed/Focused State -->
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/background_white" />
+            <corners android:radius="12dp" />
+            <stroke 
+                android:width="3dp" 
+                android:color="@color/primary_orange" />
+        </shape>
+    </item>
+    
+    <!-- Normal State -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/background_white" />
+            <corners android:radius="12dp" />
+            <stroke 
+                android:width="2dp" 
+                android:color="@color/border_light" />
+        </shape>
+    </item>
+    
+</selector>

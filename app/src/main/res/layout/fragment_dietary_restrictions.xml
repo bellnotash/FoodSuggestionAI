@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_white"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- Step Title -->
+        <TextView
+            android:id="@+id/step_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Dietary Restrictions"
+            android:textSize="24sp"
+            android:textColor="@color/text_dark"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Step Description -->
+        <TextView
+            android:id="@+id/step_description"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Do you have any dietary restrictions?"
+            android:textSize="16sp"
+            android:textColor="@color/text_gray"
+            android:fontFamily="sans-serif"
+            android:gravity="center"
+            android:layout_marginBottom="8dp" />
+
+        <!-- Step Subtitle -->
+        <TextView
+            android:id="@+id/step_subtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Optional - skip if none"
+            android:textSize="14sp"
+            android:textColor="@color/text_gray"
+            android:fontFamily="sans-serif"
+            android:gravity="center"
+            android:layout_marginBottom="16dp"
+            android:alpha="0.8" />
+
+        <!-- Optional Indicator -->
+        <TextView
+            android:id="@+id/optional_indicator"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="This step is optional - skip if none apply"
+            android:textSize="14sp"
+            android:textColor="@color/success_green"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:layout_marginBottom="32dp"
+            android:background="@drawable/background_optional_indicator"
+            android:padding="12dp" />
+
+        <!-- Dietary Restrictions RecyclerView -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/restrictions_recycler_view"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false"
+            app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+            app:spanCount="1" />
+
+    </LinearLayout>
+
+</ScrollView>

@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/background_white"
+    tools:context=".OnboardingActivity">
+
+    <!-- Header with Progress -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:background="@color/background_white"
+        android:elevation="4dp">
+
+        <!-- Top Row with Exit Button -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp">
+
+            <!-- Exit Button -->
+            <ImageButton
+                android:id="@+id/exit_button"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_alignParentEnd="true"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_close"
+                android:contentDescription="Exit onboarding"
+                android:tint="@color/text_gray" />
+
+        </RelativeLayout>
+
+        <!-- Progress Bar -->
+        <ProgressBar
+            android:id="@+id/progress_bar"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="8dp"
+            android:layout_marginBottom="16dp"
+            android:progressTint="@color/primary_orange"
+            android:progressBackgroundTint="@color/border_light"
+            android:max="5"
+            android:progress="1" />
+
+        <!-- Step Indicator Badge -->
+        <TextView
+            android:id="@+id/step_indicator"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:text="Step 1 / 5"
+            android:textSize="14sp"
+            android:textColor="@color/background_white"
+            android:fontFamily="sans-serif-medium"
+            android:background="@drawable/step_indicator_background"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="6dp"
+            android:layout_marginTop="8dp" />
+
+    </LinearLayout>
+
+    <!-- Fragment Container -->
+    <FrameLayout
+        android:id="@+id/fragment_container"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@color/background_white" />
+
+    <!-- Navigation Footer -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="24dp"
+        android:background="@color/background_white"
+        android:elevation="4dp"
+        android:gravity="center_vertical">
+
+        <!-- Back Button -->
+        <Button
+            android:id="@+id/back_button"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:text="@string/back"
+            android:textColor="@color/text_gray"
+            android:textSize="16sp"
+            android:fontFamily="sans-serif-medium"
+            android:paddingHorizontal="24dp"
+            android:visibility="invisible" />
+
+        <!-- Edit Button -->
+        <Button
+            android:id="@+id/edit_button"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:text="Edit"
+            android:textColor="@color/primary_orange"
+            android:textSize="16sp"
+            android:fontFamily="sans-serif-medium"
+            android:paddingHorizontal="24dp"
+            android:visibility="gone" />
+
+        <!-- Spacer -->
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <!-- Continue Button -->
+        <Button
+            android:id="@+id/continue_button"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:text="@string/continue_button"
+            android:textColor="@color/background_white"
+            android:textSize="16sp"
+            android:fontFamily="sans-serif-medium"
+            android:background="@drawable/button_primary"
+            android:paddingHorizontal="32dp"
+            android:minWidth="120dp"
+            android:enabled="false" />
+
+    </LinearLayout>
+
+</LinearLayout>

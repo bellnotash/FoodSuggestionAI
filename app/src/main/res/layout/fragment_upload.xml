@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_white"
+    android:fillViewport="true"
+    tools:context=".ui.upload.UploadFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="32dp">
+
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_marginTop="48dp"
+            android:layout_marginBottom="48dp">
+
+            <TextView
+                android:id="@+id/title_text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Upload Ingredient Photos"
+                android:textSize="32sp"
+                android:textColor="@color/text_dark"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:layout_marginBottom="16dp" />
+
+            <TextView
+                android:id="@+id/subtitle_text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Upload photos of your ingredients so AI can suggest suitable dishes"
+                android:textSize="16sp"
+                android:textColor="@color/text_gray"
+                android:fontFamily="sans-serif"
+                android:gravity="center"
+                android:lineSpacingExtra="4dp"
+                android:layout_marginBottom="48dp" />
+        </LinearLayout>
+
+        <!-- Upload Area -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="32dp"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="4dp"
+            app:cardBackgroundColor="@color/background_white">
+
+            <LinearLayout
+                android:id="@+id/upload_area"
+                android:layout_width="match_parent"
+                android:layout_height="300dp"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="32dp"
+                android:background="@drawable/upload_area_background"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?android:attr/selectableItemBackground">
+
+                <ImageView
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:src="@drawable/ic_upload"
+                    android:tint="@color/primary_orange"
+                    android:layout_marginBottom="16dp" />
+
+                <TextView
+                    android:id="@+id/upload_instructions"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Drag and drop images or click to select"
+                    android:textSize="18sp"
+                    android:textColor="@color/text_dark"
+                    android:fontFamily="sans-serif-medium"
+                    android:gravity="center"
+                    android:layout_marginBottom="8dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Supported: JPG, PNG, GIF, BMP, WebP (max 10MB)"
+                    android:textSize="14sp"
+                    android:textColor="@color/text_gray"
+                    android:fontFamily="sans-serif"
+                    android:gravity="center" />
+
+                <ImageView
+                    android:id="@+id/selected_image_view"
+                    android:layout_width="200dp"
+                    android:layout_height="150dp"
+                    android:layout_marginTop="16dp"
+                    android:scaleType="centerCrop"
+                    android:background="@drawable/image_preview_background"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Select Photo Button -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginBottom="32dp">
+
+            <Button
+                android:id="@+id/select_photos_button"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="56dp"
+                android:text="Select Photos"
+                android:textColor="@color/primary_orange"
+                android:textSize="16sp"
+                android:fontFamily="sans-serif-medium"
+                android:paddingHorizontal="32dp"
+                android:minWidth="200dp"
+                app:strokeColor="@color/primary_orange"
+                app:strokeWidth="2dp"
+                app:icon="@drawable/ic_photo"
+                app:iconTint="@color/primary_orange" />
+        </LinearLayout>
+
+        <!-- Analyze Button -->
+        <Button
+            android:id="@+id/analyze_button"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Analyze Ingredients"
+            android:textColor="@color/background_white"
+            android:textSize="18sp"
+            android:fontFamily="sans-serif-medium"
+            android:background="@drawable/button_primary"
+            android:layout_marginTop="16dp"
+            android:visibility="gone" />
+
+        <!-- ✅ Ingredient Section (đưa xuống dưới Analyze button) -->
+        <LinearLayout
+            android:id="@+id/ingredient_section"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="24dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Detected Ingredients"
+                android:textSize="18sp"
+                android:textColor="@color/text_dark"
+                android:fontFamily="sans-serif-medium"
+                android:layout_marginBottom="8dp" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/ingredient_recycler"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/add_ingredient_input"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:hint="Add ingredient..."
+                    android:inputType="textCapWords"
+                    android:padding="12dp" />
+
+                <Button
+                    android:id="@+id/add_ingredient_button"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Add"
+                    android:backgroundTint="@color/primary_orange"
+                    android:textColor="@color/background_white"
+                    android:layout_marginStart="8dp" />
+            </LinearLayout>
+
+            <!-- ✅ Nút View Dish Suggestions -->
+            <Button
+                android:id="@+id/view_dish_suggestions_button"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="View Dish Suggestions"
+                android:textColor="@color/background_white"
+                android:textSize="18sp"
+                android:fontFamily="sans-serif-medium"
+                android:background="@drawable/button_primary"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="32dp" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

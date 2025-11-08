@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_white">
+
+    <ScrollView
+        android:id="@+id/scrollView_detail"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:divider="@color/background_light"
+            android:showDividers="middle">
+
+            <!-- Ảnh món ăn -->
+            <ImageView
+                android:id="@+id/imageView_food_detail"
+                android:layout_width="match_parent"
+                android:layout_height="250dp"
+                android:scaleType="centerCrop"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/image_preview_background" />
+
+            <!-- Tên + Nút yêu thích -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="8dp">
+
+                <TextView
+                    android:id="@+id/textView_food_name_detail"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:text="Food Name"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/text_dark" />
+
+                <ImageButton
+                    android:id="@+id/button_favorite_detail"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/ic_favorite_outline_24dp"
+                    android:tint="@color/primary_orange"
+                    android:contentDescription="Favorite button" />
+            </LinearLayout>
+
+            <!-- Match % -->
+            <TextView
+                android:id="@+id/text_match_percent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Match: 0%"
+                android:textSize="16sp"
+                android:textColor="@color/primary_orange"
+                android:layout_marginBottom="8dp" />
+
+            <!-- Mô tả -->
+            <!-- 👇 GIỚI THIỆU MÓN ĂN -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="About this dish"
+                android:textStyle="bold"
+                android:textSize="20sp"
+                android:textColor="@color/text_dark"
+                android:layout_marginBottom="8dp" />
+
+            <LinearLayout
+                android:id="@+id/layout_about_dish"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="12dp"
+                android:background="@drawable/card_background"
+                android:layout_marginBottom="24dp">
+
+                <TextView
+                    android:id="@+id/text_dish_origin"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Origin: Vietnam"
+                    android:textColor="@color/text_dark"
+                    android:textSize="16sp"
+                    android:layout_marginBottom="6dp" />
+
+                <TextView
+                    android:id="@+id/text_dish_difficulty"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Difficulty: Intermediate"
+                    android:textColor="@color/text_dark"
+                    android:textSize="16sp"
+                    android:layout_marginBottom="6dp" />
+
+                <TextView
+                    android:id="@+id/text_dish_cook_time"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Cooking Time: 45 mins"
+                    android:textColor="@color/text_dark"
+                    android:textSize="16sp"
+                    android:layout_marginBottom="6dp" />
+
+                <TextView
+                    android:id="@+id/text_dish_servings"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Servings: 2-3 people"
+                    android:textColor="@color/text_dark"
+                    android:textSize="16sp"
+                    android:layout_marginBottom="10dp" />
+
+                <TextView
+                    android:id="@+id/text_dish_intro"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="This is a flavorful and aromatic dish, combining spices and tender chicken to create an authentic Vietnamese experience."
+                    android:textColor="@color/text_gray"
+                    android:textSize="15sp"
+                    android:lineSpacingExtra="4dp" />
+            </LinearLayout>
+
+            <!-- 🧂 Nguyên liệu -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Ingredients needed"
+                android:textStyle="bold"
+                android:textSize="20sp"
+                android:textColor="@color/text_dark"
+                android:layout_marginBottom="8dp" />
+
+            <LinearLayout
+                android:id="@+id/layout_ingredients"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="12dp"
+                android:background="@drawable/card_background"
+                android:layout_marginBottom="24dp" />
+
+            <!-- 🍳 Hướng dẫn nấu -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Instructions"
+                android:textStyle="bold"
+                android:textSize="20sp"
+                android:textColor="@color/text_dark"
+                android:layout_marginBottom="8dp" />
+
+            <LinearLayout
+                android:id="@+id/layout_instructions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="12dp"
+                android:background="@drawable/card_background"
+                android:layout_marginBottom="24dp" />
+
+            <!-- 💬 Bình luận & đánh giá -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="User Reviews"
+                android:textStyle="bold"
+                android:textSize="20sp"
+                android:textColor="@color/text_dark"
+                android:layout_marginBottom="8dp" />
+
+            <!-- Rating -->
+            <RatingBar
+                android:id="@+id/rating_bar_detail"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:numStars="5"
+                android:stepSize="0.5"
+                android:layout_marginBottom="8dp" />
+
+            <!-- Ô nhập bình luận -->
+            <EditText
+                android:id="@+id/editText_comment"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Write your comment..."
+                android:inputType="textMultiLine"
+                android:minLines="2"
+                android:maxLines="4"
+                android:background="@drawable/card_selector_background"
+                android:padding="12dp"
+                android:layout_marginBottom="8dp" />
+
+            <!-- Nút gửi -->
+            <Button
+                android:id="@+id/button_submit_review"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Submit Review"
+                android:backgroundTint="@color/primary_orange"
+                android:textColor="@color/background_white"
+                android:layout_gravity="end"
+                android:layout_marginBottom="24dp" />
+
+            <!-- Danh sách review -->
+            <LinearLayout
+                android:id="@+id/layout_reviews"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="12dp"
+                android:background="@drawable/card_selector_background"
+                android:layout_marginBottom="100dp" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

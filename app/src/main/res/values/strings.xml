@@ -1,0 +1,63 @@
+<resources>
+    <string name="app_name">Food Suggestion AI</string>
+    <string name="title_home">Home</string>
+    <string name="title_upload">Upload</string>
+    <string name="title_suggestions">Suggestions</string>
+    <string name="title_favorites">Favorites</string>
+    <string name="title_profile">Profile</string>
+
+    <!-- Home Fragment -->
+    <string name="welcome_message">Welcome to Food Suggestion AI</string>
+    <string name="discover_food">Discover delicious food suggestions powered by AI</string>
+    <string name="get_suggestions">Get Food Suggestions</string>
+
+    <!-- Camera Fragment -->
+    <string name="scan_food">Scan Food</string>
+    <string name="take_photo">Take a photo of your food to get AI-powered suggestions</string>
+    <string name="capture_button">Capture</string>
+
+    <!-- Favorites Fragment -->
+    <string name="your_favorites">Your Favorite Foods</string>
+    <string name="no_favorites">No favorites yet. Start exploring!</string>
+
+    <!-- Onboarding Strings -->
+    <string name="step_indicator">Step %1$d/%2$d</string>
+    <string name="continue_button">Continue</string>
+    <string name="finish">Finish</string>
+    <string name="back">Back</string>
+    <string name="onboarding_complete">Welcome! Your preferences have been saved.</string>
+
+    <!-- Selection Counters -->
+    <string name="selection_counter_cuisines">Selected %1$d/5 countries</string>
+    <string name="selection_counter_dishes">Selected %1$d/5 dishes</string>
+
+    <!-- Step Titles and Descriptions -->
+    <string name="step1_title">Favorite Cuisines</string>
+    <string name="step1_description">Which country\'s cuisine do you prefer?</string>
+    <string name="step1_subtitle">Select up to 5 countries</string>
+
+    <string name="step2_title">Dietary Restrictions</string>
+    <string name="step2_description">Do you have any dietary restrictions?</string>
+    <string name="step2_subtitle">Optional - skip if none</string>
+
+    <string name="step3_title">Meal Types</string>
+    <string name="step3_description">Which meal types are you interested in?</string>
+    <string name="step3_subtitle">Select your preferred meals</string>
+
+    <string name="step4_title">Cooking Time</string>
+    <string name="step4_description">How much time do you have for cooking?</string>
+    <string name="step4_subtitle">Choose the appropriate time range</string>
+
+    <string name="step5_title">Favorite Dishes</string>
+    <string name="step5_description">Select your top 5 favorite dishes</string>
+    <string name="step5_subtitle">Choose up to 5 dishes</string>
+
+    <!-- Optional Step -->
+    <string name="optional_step_indicator">This step is optional - skip if none apply</string>
+
+    <!-- Validation Messages -->
+    <string name="meal_types_validation_error">Please select at least one meal type to continue</string>
+    <string name="cooking_time_validation_error">Please select your cooking time preference</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+</resources>

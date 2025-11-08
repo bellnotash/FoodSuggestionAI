@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    android:fillViewport="true"
+    android:background="@color/background_white">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- 👤 Header -->
+        <LinearLayout
+            android:id="@+id/layout_user_info"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/tv_user_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Tên người dùng"
+                android:textStyle="bold"
+                android:textSize="18sp" />
+
+            <TextView
+                android:id="@+id/tv_user_email"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Email" />
+
+            <TextView
+                android:id="@+id/tv_user_phone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Số điện thoại" />
+
+        </LinearLayout>
+
+        <!-- ✏️ Profile fields -->
+        <LinearLayout
+            android:id="@+id/layout_edit_fields"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="16dp"
+            android:visibility="gone">
+
+            <!-- Locale -->
+            <TextView
+                android:text="Locale"
+                android:textStyle="bold"
+                android:layout_marginTop="8dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <EditText
+                android:id="@+id/et_locale"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="e.g. en-US"
+                android:enabled="false" />
+
+            <!-- Skill level -->
+            <TextView
+                android:text="Cooking Skill Level"
+                android:textStyle="bold"
+                android:layout_marginTop="8dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <EditText
+                android:id="@+id/et_skill_level"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Beginner / Intermediate / Expert"
+                android:enabled="false" />
+
+            <!-- Max cook time -->
+            <TextView
+                android:text="Max Cooking Time (minutes)"
+                android:textStyle="bold"
+                android:layout_marginTop="8dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <EditText
+                android:id="@+id/et_max_cook_time"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="number"
+                android:hint="e.g. 30"
+                android:enabled="false" />
+
+            <!-- Dietary preferences -->
+            <TextView
+                android:text="Dietary Preferences"
+                android:textStyle="bold"
+                android:layout_marginTop="8dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <EditText
+                android:id="@+id/et_dietary_preferences"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="e.g. Vegan, Gluten-free"
+                android:enabled="false" />
+        </LinearLayout>
+
+        <!-- 📋 Survey Section -->
+        <LinearLayout
+            android:id="@+id/layout_survey"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="24dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/tv_survey_message"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="We’d love to know your preferences!"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="12dp"
+                android:textColor="@color/text_dark" />
+
+            <Button
+                android:id="@+id/btn_start_survey"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Take Survey"
+                android:backgroundTint="@color/primary_orange"
+                android:textColor="@color/background_white" />
+        </LinearLayout>
+
+        <!-- 🧡 Retake button (bottom) -->
+        <Button
+            android:id="@+id/btn_retake_survey"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Retake Survey"
+            android:textColor="@color/background_white"
+            android:backgroundTint="@color/primary_orange"
+            android:layout_marginTop="24dp"
+            android:visibility="gone" />
+        <Button
+            android:id="@+id/btn_logout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Đăng xuất"
+            android:backgroundTint="@color/error_red"
+            android:textColor="@android:color/white"
+            android:layout_marginTop="16dp" />
+
+    </LinearLayout>
+
+</ScrollView>
