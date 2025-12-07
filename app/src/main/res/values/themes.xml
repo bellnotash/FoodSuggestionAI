@@ -20,4 +20,10 @@
         <item name="android:statusBarColor">@color/background_white</item>
         <item name="android:windowLightStatusBar">true</item>
     </style>
+    
+    <!-- RatingBar yellow color -->
+    <style name="RatingBarYellow" parent="Widget.AppCompat.RatingBar">
+        <item name="colorControlNormal">#CCCCCC</item>
+        <item name="colorControlActivated">#FFC107</item>
+    </style>
 </resources>

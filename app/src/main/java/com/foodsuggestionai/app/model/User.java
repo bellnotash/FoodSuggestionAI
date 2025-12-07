@@ -1,21 +1,46 @@
 package com.foodsuggestionai.app.model;
 
+import com.google.gson.annotations.SerializedName;
+
 import java.util.List;
 
 public class User {
 
+    @SerializedName("_id")
     private String _id;
+
+    @SerializedName("fullName")
     private String fullName;
+
+    @SerializedName("email")
     private String email;
+
+    @SerializedName("phone")
     private String phone;
+
+    @SerializedName("role")
     private String role;
+
+    @SerializedName("locale")
     private String locale;
+
+    @SerializedName("skill_level")
     private String skill_level;
+
+    @SerializedName("max_cook_time")
     private int max_cook_time;
 
+    @SerializedName("favorite_cuisines")
     private List<String> favorite_cuisines;
+
+    // Map dietary_restrictions from backend to dietary_preferences in app
+    @SerializedName("dietary_restrictions")
     private List<String> dietary_preferences;
+
+    @SerializedName("favorite_dishes")
     private List<String> favorite_dishes;
+
+    @SerializedName("meal_types")
     private List<String> meal_types;
 
     // --- Getters ---

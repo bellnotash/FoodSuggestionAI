@@ -13,7 +13,7 @@ import com.foodsuggestionai.app.R;
 import com.foodsuggestionai.app.api.ApiClient;
 import com.foodsuggestionai.app.api.RecipeService;
 import com.foodsuggestionai.app.model.*;
-import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
+import com.google.android.material.tabs.TabLayout;
 import java.util.List;
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -22,17 +22,17 @@ import retrofit2.Response;
 public class FoodDetailActivity extends AppCompatActivity {
 
     private ImageView foodImageView;
-    private TextView foodNameTextView, foodDescriptionTextView, matchPercentText;
-    private TextView dishOrigin, dishDifficulty, dishCookTime, dishServings, dishIntro;
-    private LinearLayout aboutLayout;
+    private TextView foodNameTextView, descriptionTextView, viewMoreTextView, readyTimeTextView;
+    private TextView caloriesValueTextView, cuisineValueTextView, categoryValueTextView, difficultyValueTextView;
     private ImageButton favoriteButton;
     private LinearLayout ingredientsLayout, instructionsLayout, reviewsLayout;
-    private ExtendedFloatingActionButton startCookingButton;
+    private TabLayout tabLayout;
     private RatingBar ratingBar;
     private EditText commentEditText;
     private Button submitReviewButton;
 
     private boolean isFavorite = false;
+    private boolean isDescriptionExpanded = false;
     private String foodId;
     private String userId;
 
@@ -48,46 +48,72 @@ public class FoodDetailActivity extends AppCompatActivity {
             return;
         }
 
+        // Setup action bar with back navigation
         if (getSupportActionBar() != null) {
             getSupportActionBar().setTitle("Dish Details");
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
 
-        // Ánh xạ view
+        // Initialize views
         foodImageView = findViewById(R.id.imageView_food_detail);
         foodNameTextView = findViewById(R.id.textView_food_name_detail);
-        foodDescriptionTextView = findViewById(R.id.text_dish_intro);
+        descriptionTextView = findViewById(R.id.text_description);
+        viewMoreTextView = findViewById(R.id.text_view_more);
+        readyTimeTextView = findViewById(R.id.text_ready_time);
+        caloriesValueTextView = findViewById(R.id.text_calories_value);
+        cuisineValueTextView = findViewById(R.id.text_cuisine_value);
+        categoryValueTextView = findViewById(R.id.text_category_value);
+        difficultyValueTextView = findViewById(R.id.text_difficulty_value);
         favoriteButton = findViewById(R.id.button_favorite_detail);
-        matchPercentText = findViewById(R.id.text_match_percent);
+        tabLayout = findViewById(R.id.tab_layout);
         ingredientsLayout = findViewById(R.id.layout_ingredients);
         instructionsLayout = findViewById(R.id.layout_instructions);
         reviewsLayout = findViewById(R.id.layout_reviews);
-        aboutLayout = findViewById(R.id.layout_about_dish);
-        dishOrigin = findViewById(R.id.text_dish_origin);
-        dishDifficulty = findViewById(R.id.text_dish_difficulty);
-        dishCookTime = findViewById(R.id.text_dish_cook_time);
-        dishServings = findViewById(R.id.text_dish_servings);
-        dishIntro = findViewById(R.id.text_dish_intro);
         ratingBar = findViewById(R.id.rating_bar_detail);
         commentEditText = findViewById(R.id.editText_comment);
         submitReviewButton = findViewById(R.id.button_submit_review);
 
-        // Nhận dữ liệu từ Intent
+        // Get data from Intent
         Intent intent = getIntent();
         foodId = intent.getStringExtra("food_id");
-        double matchPercent = intent.getDoubleExtra("match_percent", 0);
-        matchPercentText.setText(String.format("Match: %.1f%%", matchPercent * 100));
 
-        // Gọi API lấy chi tiết món ăn
+        // Load dish details from API
         loadDishDetailFromApi(foodId);
 
-        // Kiểm tra trạng thái yêu thích ban đầu
+        // Check favorite status
         checkFavoriteStatus();
 
-        // ❤️ Toggle yêu thích
+        // Favorite button toggle
         favoriteButton.setOnClickListener(v -> toggleFavorite());
 
-        // 🔘 Gửi đánh giá
+        // View More toggle
+        viewMoreTextView.setOnClickListener(v -> toggleDescription());
+
+        // Tab selection listener
+        tabLayout.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
+            @Override
+            public void onTabSelected(TabLayout.Tab tab) {
+                if (tab.getPosition() == 0) {
+                    // Ingredients tab
+                    ingredientsLayout.setVisibility(View.VISIBLE);
+                    instructionsLayout.setVisibility(View.GONE);
+                } else {
+                    // Instructions tab
+                    ingredientsLayout.setVisibility(View.GONE);
+                    instructionsLayout.setVisibility(View.VISIBLE);
+                }
+            }
+
+            @Override
+            public void onTabUnselected(TabLayout.Tab tab) {
+            }
+
+            @Override
+            public void onTabReselected(TabLayout.Tab tab) {
+            }
+        });
+
+        // Submit review button
         submitReviewButton.setOnClickListener(v -> {
             double rating = ratingBar.getRating();
             String comment = commentEditText.getText().toString().trim();
@@ -102,8 +128,58 @@ public class FoodDetailActivity extends AppCompatActivity {
             }
             submitRating(rating, comment);
         });
+    }
 
-        // 🧡 Nút bắt đầu nấu
+    private void toggleDescription() {
+        if (isDescriptionExpanded) {
+            descriptionTextView.setMaxLines(2);
+            viewMoreTextView.setText(R.string.view_more);
+            isDescriptionExpanded = false;
+        } else {
+            descriptionTextView.setMaxLines(Integer.MAX_VALUE);
+            viewMoreTextView.setText(R.string.view_less);
+            isDescriptionExpanded = true;
+        }
+    }
+
+    private void populateDishInfoCards(DishDetailResponse dish) {
+        // Calories
+        if (dish.getCalories() != null && dish.getCalories() > 0) {
+            caloriesValueTextView.setText(String.valueOf(dish.getCalories()));
+        } else {
+            caloriesValueTextView.setText("N/A");
+        }
+
+        // Cuisine
+        if (dish.getCuisine() != null && !dish.getCuisine().isEmpty()) {
+            cuisineValueTextView.setText(capitalize(dish.getCuisine()));
+        } else {
+            cuisineValueTextView.setText("N/A");
+        }
+
+        // Category (or MealType)
+        String category = dish.getMealType();
+        if (category == null || category.isEmpty()) {
+            category = dish.getCategory();
+        }
+        if (category != null && !category.isEmpty()) {
+            categoryValueTextView.setText(capitalize(category));
+        } else {
+            categoryValueTextView.setText("N/A");
+        }
+
+        // Difficulty
+        if (dish.getDifficulty() != null && !dish.getDifficulty().isEmpty()) {
+            difficultyValueTextView.setText(capitalize(dish.getDifficulty()));
+        } else {
+            difficultyValueTextView.setText("N/A");
+        }
+    }
+
+    private String capitalize(String str) {
+        if (str == null || str.isEmpty())
+            return str;
+        return str.substring(0, 1).toUpperCase() + str.substring(1).toLowerCase();
     }
 
     private void loadDishDetailFromApi(String dishId) {
@@ -116,29 +192,37 @@ public class FoodDetailActivity extends AppCompatActivity {
                         if (response.isSuccessful() && response.body() != null) {
                             DishDetailResponse dish = response.body();
 
-                            // Thông tin cơ bản
+                            // Basic info
                             foodNameTextView.setText(dish.getTitle());
-                            dishIntro.setText(dish.getDescription());
+                            descriptionTextView.setText(dish.getDescription());
+
+                            // Time badge - use readyInMinutes if available, otherwise readyIn
+                            if (dish.getReadyInMinutes() != null && dish.getReadyInMinutes() > 0) {
+                                readyTimeTextView.setText(dish.getReadyInMinutes() + " Min");
+                            } else if (dish.getReadyIn() != null && !dish.getReadyIn().isEmpty()) {
+                                readyTimeTextView.setText(dish.getReadyIn());
+                            } else {
+                                readyTimeTextView.setText("N/A");
+                            }
+
+                            // Food image
                             Glide.with(FoodDetailActivity.this)
                                     .load(dish.getImageUrl())
                                     .placeholder(R.drawable.ic_restaurant_black_24dp)
                                     .centerCrop()
                                     .into(foodImageView);
 
-                            // Giới thiệu
-                            renderDishAbout(
-                                    dish.getCuisine(),
-                                    dish.getDifficulty(),
-                                    dish.getReadyIn(),
-                                    dish.getServes(),
-                                    dish.getDescription()
-                            );
+                            // Populate dish info cards
+                            populateDishInfoCards(dish);
 
                             // Ingredients
                             renderIngredients(dish.getIngredients());
 
                             // Directions
                             renderDirections(dish.getDirections());
+
+                            // Load reviews
+                            loadReviews(dishId);
 
                         } else {
                             Toast.makeText(FoodDetailActivity.this, "Dish not found", Toast.LENGTH_SHORT).show();
@@ -147,30 +231,10 @@ public class FoodDetailActivity extends AppCompatActivity {
 
                     @Override
                     public void onFailure(Call<DishDetailResponse> call, Throwable t) {
-                        Toast.makeText(FoodDetailActivity.this, "⚠️ Failed to load: " + t.getMessage(), Toast.LENGTH_LONG).show();
+                        Toast.makeText(FoodDetailActivity.this, "⚠️ Failed to load: " + t.getMessage(),
+                                Toast.LENGTH_LONG).show();
                     }
                 });
-    }
-
-    private void renderDishAbout(String cuisine, String difficulty, String cookTime, String serves, String desc) {
-        if ((cuisine == null || cuisine.isEmpty()) &&
-                (difficulty == null || difficulty.isEmpty()) &&
-                (cookTime == null || cookTime.isEmpty()) &&
-                (serves == null || serves.isEmpty())) {
-            aboutLayout.setVisibility(View.GONE);
-            return;
-        }
-
-        aboutLayout.setVisibility(View.VISIBLE);
-        dishOrigin.setVisibility((cuisine != null && !cuisine.isEmpty()) ? View.VISIBLE : View.GONE);
-        dishDifficulty.setVisibility((difficulty != null && !difficulty.isEmpty()) ? View.VISIBLE : View.GONE);
-        dishCookTime.setVisibility((cookTime != null && !cookTime.isEmpty()) ? View.VISIBLE : View.GONE);
-        dishServings.setVisibility((serves != null && !serves.isEmpty()) ? View.VISIBLE : View.GONE);
-
-        if (cuisine != null) dishOrigin.setText("🌍 Cuisine: " + cuisine);
-        if (difficulty != null) dishDifficulty.setText("💪 Difficulty: " + difficulty);
-        if (cookTime != null) dishCookTime.setText("⏱️ Ready in: " + cookTime);
-        if (serves != null) dishServings.setText("🍽️ Serves: " + serves);
     }
 
     private void renderIngredients(List<String> ingredients) {
@@ -183,21 +247,44 @@ public class FoodDetailActivity extends AppCompatActivity {
 
         int count = 0;
         for (String ingItem : ingredients) {
-            if (ingItem == null) continue;
+            if (ingItem == null)
+                continue;
 
-            // ✳️ Cắt từng phần tử theo dấu ";" nếu có
+            // Split by semicolon if multiple in one string
             String[] parts = ingItem.split("\\s*;\\s*");
             for (String ing : parts) {
                 ing = ing.trim();
-                if (ing.isEmpty()) continue;
+                if (ing.isEmpty())
+                    continue;
                 count++;
 
+                LinearLayout itemLayout = new LinearLayout(this);
+                itemLayout.setOrientation(LinearLayout.HORIZONTAL);
+                itemLayout.setPadding(0, 8, 0, 8);
+                itemLayout.setGravity(android.view.Gravity.CENTER_VERTICAL);
+
+                // Add emoji icon
+                TextView emoji = new TextView(this);
+                emoji.setText(getIngredientEmoji(ing) + "  ");
+                emoji.setTextSize(24f);
+                itemLayout.addView(emoji);
+
+                // Add ingredient text
                 TextView item = new TextView(this);
-                item.setText("• " + ing);
-                item.setTextSize(17f);
+                item.setText(ing);
+                item.setTextSize(16f);
                 item.setTextColor(getColor(R.color.text_dark));
-                item.setPadding(0, 6, 0, 6);
-                ingredientsLayout.addView(item);
+                itemLayout.addView(item);
+
+                ingredientsLayout.addView(itemLayout);
+            }
+        }
+
+        // Update count in header (find first TextView and update)
+        if (count > 0 && ingredientsLayout.getChildCount() > 0) {
+            View firstChild = ingredientsLayout.getChildAt(0);
+            if (firstChild instanceof TextView) {
+                ((TextView) firstChild).setText(count + " Item");
             }
         }
 
@@ -206,14 +293,67 @@ public class FoodDetailActivity extends AppCompatActivity {
         }
     }
 
+    private String getIngredientEmoji(String ingredient) {
+        String lower = ingredient.toLowerCase();
+
+        // Common ingredient emojis
+        if (lower.contains("chip") || lower.contains("tortilla"))
+            return "🌮";
+        if (lower.contains("avocado"))
+            return "🥑";
+        if (lower.contains("cabbage") || lower.contains("lettuce"))
+            return "🥬";
+        if (lower.contains("peanut"))
+            return "🥜";
+        if (lower.contains("onion"))
+            return "🧅";
+        if (lower.contains("tomato"))
+            return "🍅";
+        if (lower.contains("carrot"))
+            return "🥕";
+        if (lower.contains("potato"))
+            return "🥔";
+        if (lower.contains("pepper") || lower.contains("chili"))
+            return "🌶️";
+        if (lower.contains("garlic"))
+            return "🧄";
+        if (lower.contains("chicken"))
+            return "🍗";
+        if (lower.contains("beef") || lower.contains("meat"))
+            return "🥩";
+        if (lower.contains("fish"))
+            return "🐟";
+        if (lower.contains("egg"))
+            return "🥚";
+        if (lower.contains("cheese"))
+            return "🧀";
+        if (lower.contains("milk"))
+            return "🥛";
+        if (lower.contains("rice"))
+            return "🍚";
+        if (lower.contains("bread"))
+            return "🍞";
+        if (lower.contains("mushroom"))
+            return "🍄";
+        if (lower.contains("corn"))
+            return "🌽";
+        if (lower.contains("lemon") || lower.contains("lime"))
+            return "🍋";
+        if (lower.contains("oil") || lower.contains("butter"))
+            return "🧈";
+        if (lower.contains("salt") || lower.contains("sugar"))
+            return "🧂";
+
+        // Default
+        return "🥘";
+    }
+
     private void addEmptyText(LinearLayout layout, String msg) {
         TextView empty = new TextView(this);
         empty.setText(msg);
         empty.setTextColor(getColor(R.color.text_gray));
         layout.addView(empty);
     }
-
-
 
     private void renderDirections(String directions) {
         instructionsLayout.removeAllViews();
@@ -231,7 +371,8 @@ public class FoodDetailActivity extends AppCompatActivity {
 
         for (String step : steps) {
             step = step.trim();
-            if (step.isEmpty()) continue;
+            if (step.isEmpty())
+                continue;
 
             View stepView = inflater.inflate(R.layout.item_instruction_step, instructionsLayout, false);
             ((TextView) stepView.findViewById(R.id.text_step_number)).setText(String.valueOf(count++));
@@ -245,7 +386,6 @@ public class FoodDetailActivity extends AppCompatActivity {
         }
     }
 
-
     // ✅ Kiểm tra trạng thái yêu thích
     private void checkFavoriteStatus() {
         ApiClient.getInstance(this).getRecipeService()
@@ -257,8 +397,7 @@ public class FoodDetailActivity extends AppCompatActivity {
                             isFavorite = response.body().isFavorite();
                             favoriteButton.setImageResource(
                                     isFavorite ? R.drawable.ic_favorite_black_24dp
-                                            : R.drawable.ic_favorite_outline_24dp
-                            );
+                                            : R.drawable.ic_favorite_outline_24dp);
                         }
                     }
 
@@ -362,75 +501,6 @@ public class FoodDetailActivity extends AppCompatActivity {
                         Toast.makeText(FoodDetailActivity.this, "Error loading reviews", Toast.LENGTH_SHORT).show();
                     }
                 });
-    }
-
-    // 🧂 Render danh sách nguyên liệu
-    private void renderMockIngredients() {
-        String[] ingredients = {"500g beef", "2 carrots", "3 potatoes", "1 onion", "3 cloves garlic"};
-        ingredientsLayout.removeAllViews();
-
-        for (String ingredient : ingredients) {
-            TextView item = new TextView(this);
-            item.setText("• " + ingredient);
-            item.setTextSize(17f);
-            item.setTextColor(getColor(R.color.text_dark));
-            item.setPadding(0, 6, 0, 6);
-            ingredientsLayout.addView(item);
-        }
-    }
-
-    // 🍳 Render các bước nấu ăn có số thứ tự tròn
-    private void renderMockSteps() {
-        String[] steps = {
-                "Preheat your oven to 400°F (200°C).",
-                "Rinse chicken with cool water, then pat dry with paper towels.",
-                "Mix spices and rub evenly all over the chicken.",
-                "Place chicken in a baking dish and roast for 60 minutes.",
-                "Let rest for 10 minutes before serving."
-        };
-
-        instructionsLayout.removeAllViews();
-        LayoutInflater inflater = LayoutInflater.from(this);
-
-        for (int i = 0; i < steps.length; i++) {
-            View stepView = inflater.inflate(R.layout.item_instruction_step, instructionsLayout, false);
-            TextView stepNumber = stepView.findViewById(R.id.text_step_number);
-            TextView stepDescription = stepView.findViewById(R.id.text_step_description);
-
-            stepNumber.setText(String.valueOf(i + 1));
-            stepDescription.setText(steps[i]);
-
-            instructionsLayout.addView(stepView);
-        }
-    }
-
-    // 🧡 Dialog hướng dẫn nấu tuần tự
-    private void showCookingStepsDialog() {
-        final String[] steps = {"Cut vegetables", "Cook beef", "Simmer 45 mins", "Serve hot"};
-        final int[] idx = {0};
-
-        AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setCancelable(false);
-        builder.setTitle("Let's cook!");
-        builder.setMessage(steps[idx[0]]);
-        builder.setPositiveButton("Next", (dialog, which) -> {
-            idx[0]++;
-            if (idx[0] < steps.length) showNextStep(idx[0], steps);
-            else Toast.makeText(this, "🎉 Done! Enjoy your meal!", Toast.LENGTH_LONG).show();
-        });
-        builder.show();
-    }
-
-    private void showNextStep(int index, String[] steps) {
-        AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setTitle("Step " + (index + 1));
-        builder.setMessage(steps[index]);
-        builder.setPositiveButton(index == steps.length - 1 ? "Finish" : "Next", (d, w) -> {
-            if (index + 1 < steps.length) showNextStep(index + 1, steps);
-            else Toast.makeText(this, "🎉 Cooking completed!", Toast.LENGTH_SHORT).show();
-        });
-        builder.setNegativeButton("Cancel", (d, w) -> d.dismiss());
-        builder.show();
     }
 
     @Override

@@ -19,7 +19,7 @@ import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
 
 public class ApiClient {
-    private static final String BASE_URL = "https://bibliophilistic-herlinda-pardonably.ngrok-free.dev";
+    private static final String BASE_URL = "https://api.foodaisuggest.online/";
     private static final String TAG = "ApiClient";
 
     private static final String PREFS_NAME = "user_prefs";
@@ -101,6 +101,66 @@ public class ApiClient {
         });
     }
 
+    public void register(String fullName, String email, String password, String phone, ApiCallback<User> callback) {
+        RegisterRequest request = new RegisterRequest(fullName, email, password, phone);
+
+        authService.register(request).enqueue(new Callback<User>() {
+            @Override
+            public void onResponse(Call<User> call, Response<User> response) {
+                if (response.isSuccessful() && response.body() != null) {
+                    callback.onSuccess(response.body());
+                } else {
+                    callback.onError("❌ Đăng ký thất bại: " + response.code());
+                }
+            }
+
+            @Override
+            public void onFailure(Call<User> call, Throwable t) {
+                callback.onError("⚠️ Lỗi mạng: " + t.getMessage());
+            }
+        });
+    }
+
+    public void forgotPassword(String email, ApiCallback<ApiResponse> callback) {
+        ForgotPasswordRequest request = new ForgotPasswordRequest(email);
+
+        authService.forgotPassword(request).enqueue(new Callback<ApiResponse>() {
+            @Override
+            public void onResponse(Call<ApiResponse> call, Response<ApiResponse> response) {
+                if (response.isSuccessful()) {
+                    callback.onSuccess(response.body());
+                } else {
+                    callback.onError("❌ Không thể gửi email khôi phục.");
+                }
+            }
+
+            @Override
+            public void onFailure(Call<ApiResponse> call, Throwable t) {
+                callback.onError("⚠️ Lỗi mạng: " + t.getMessage());
+            }
+        });
+    }
+
+    public void resetPassword(String email, String otp, String newPassword, ApiCallback<ApiResponse> callback) {
+        ResetPasswordRequest request = new ResetPasswordRequest(email, otp, newPassword);
+
+        authService.resetPassword(request).enqueue(new Callback<ApiResponse>() {
+            @Override
+            public void onResponse(Call<ApiResponse> call, Response<ApiResponse> response) {
+                if (response.isSuccessful()) {
+                    callback.onSuccess(response.body());
+                } else {
+                    callback.onError("❌ Reset mật khẩu thất bại.");
+                }
+            }
+
+            @Override
+            public void onFailure(Call<ApiResponse> call, Throwable t) {
+                callback.onError("⚠️ Lỗi mạng: " + t.getMessage());
+            }
+        });
+    }
+
     // ✅ Lưu user vào SharedPreferences
     private void saveUser(User user) {
         SharedPreferences prefs = context.getSharedPreferences("user_data", Context.MODE_PRIVATE);
@@ -129,6 +189,7 @@ public class ApiClient {
         context.getSharedPreferences("user_data", Context.MODE_PRIVATE).edit().clear().apply();
         context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).edit().clear().apply();
     }
+
     private void saveToken(String token) {
         SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
         prefs.edit().putString(KEY_TOKEN, token).apply();
@@ -167,10 +228,8 @@ public class ApiClient {
                 callback.onError("Network error. Please check your connection and try again.");
             }
         });
+
     }
-
-
-
 
     // ===================== GETTERS =====================
     public ImageService getImageService() {
@@ -184,22 +243,35 @@ public class ApiClient {
     public UserPreferencesService getUserPreferencesService() {
         return userPreferencesService;
     }
+
     public RecipeService getRecipeService() {
         return recipeService;
     }
+
     private void saveUserInfo(User user) {
         SharedPreferences prefs = context.getSharedPreferences("user_preferences", Context.MODE_PRIVATE);
         SharedPreferences.Editor editor = prefs.edit();
 
+        // Save user basic info
         editor.putString("user_name", user.getFullName());
         editor.putString("user_email", user.getEmail());
-        editor.putString("user_phone", user.getPhone()); // nhớ thêm getPhone() trong model User.java
+        editor.putString("user_phone", user.getPhone());
         editor.putString("locale", user.getLocale());
         editor.putString("skill_level", user.getSkillLevel());
         editor.putInt("max_cook_time", user.getMaxCookTime());
 
+        // Save survey preferences
+        if (user.getFavoriteCuisines() != null)
+            editor.putStringSet("favorite_cuisines", new HashSet<>(user.getFavoriteCuisines()));
+
         if (user.getDietaryPreferences() != null)
             editor.putStringSet("dietary_preferences", new HashSet<>(user.getDietaryPreferences()));
+
+        if (user.getMealTypes() != null)
+            editor.putStringSet("meal_types", new HashSet<>(user.getMealTypes()));
+
+        if (user.getFavoriteDishes() != null)
+            editor.putStringSet("favorite_dishes", new HashSet<>(user.getFavoriteDishes()));
 
         editor.apply();
     }
@@ -207,6 +279,7 @@ public class ApiClient {
     // ===================== CALLBACK INTERFACE =====================
     public interface ApiCallback<T> {
         void onSuccess(T result);
+
         void onError(String error);
     }
 }

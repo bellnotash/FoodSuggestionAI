@@ -38,13 +38,15 @@
 
             <RatingBar
                 android:id="@+id/rating_user"
+                style="@style/RatingBarYellow"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:numStars="5"
                 android:stepSize="0.5"
                 android:isIndicator="true"
                 android:scaleX="0.8"
-                android:scaleY="0.8" />
+                android:scaleY="0.8"
+                android:transformPivotX="0dp" />
         </LinearLayout>
     </LinearLayout>
 

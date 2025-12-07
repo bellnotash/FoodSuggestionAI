@@ -1,229 +1,402 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/background_white">
 
     <ScrollView
-        android:id="@+id/scrollView_detail"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:fillViewport="true"
-        android:padding="16dp">
+        android:fillViewport="true">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:divider="@color/background_light"
-            android:showDividers="middle">
+            android:orientation="vertical">
 
-            <!-- Ảnh món ăn -->
-            <ImageView
-                android:id="@+id/imageView_food_detail"
+            <!-- Food Image with favorite button -->
+            <FrameLayout
                 android:layout_width="match_parent"
-                android:layout_height="250dp"
-                android:scaleType="centerCrop"
-                android:layout_marginBottom="16dp"
-                android:background="@drawable/image_preview_background" />
+                android:layout_height="300dp">
 
-            <!-- Tên + Nút yêu thích -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:layout_marginBottom="8dp">
+                <ImageView
+                    android:id="@+id/imageView_food_detail"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
+                    android:contentDescription="@string/food_image" />
 
-                <TextView
-                    android:id="@+id/textView_food_name_detail"
-                    android:layout_width="0dp"
-                    android:layout_weight="1"
-                    android:layout_height="wrap_content"
-                    android:text="Food Name"
-                    android:textSize="24sp"
-                    android:textStyle="bold"
-                    android:textColor="@color/text_dark" />
-
+                <!-- Favorite Button -->
                 <ImageButton
                     android:id="@+id/button_favorite_detail"
                     android:layout_width="40dp"
                     android:layout_height="40dp"
-                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:layout_gravity="top|end"
+                    android:layout_margin="16dp"
+                    android:background="@android:color/white"
+                    android:backgroundTint="#FFFFFFFF"
                     android:src="@drawable/ic_favorite_outline_24dp"
                     android:tint="@color/primary_orange"
                     android:contentDescription="Favorite button" />
+            </FrameLayout>
+
+            <!-- Content Container -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <!-- Title + Time Badge -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="12dp">
+
+                    <TextView
+                        android:id="@+id/textView_food_name_detail"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Food Name"
+                        android:textSize="22sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/text_dark" />
+
+                    <!-- Time Badge -->
+                    <LinearLayout
+                        android:id="@+id/layout_time_badge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:background="@drawable/time_badge_background"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="10dp"
+                        android:paddingTop="6dp"
+                        android:paddingBottom="6dp"
+                        android:gravity="center_vertical">
+
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:src="@drawable/ic_clock_24"
+                            android:layout_marginEnd="4dp"
+                            android:contentDescription="Time icon" />
+
+                        <TextView
+                            android:id="@+id/text_ready_time"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="15 Min"
+                            android:textSize="13sp"
+                            android:textColor="@color/text_dark" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Description with View More -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginBottom="16dp">
+
+                    <TextView
+                        android:id="@+id/text_description"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="This Healthy Taco Salad is the universal delight of taco night!"
+                        android:textSize="15sp"
+                        android:textColor="@color/text_gray"
+                        android:lineSpacingExtra="2dp"
+                        android:maxLines="2"
+                        android:ellipsize="end" />
+
+                    <TextView
+                        android:id="@+id/text_view_more"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/view_more"
+                        android:textSize="14sp"
+                        android:textColor="@color/text_dark"
+                        android:textStyle="bold"
+                        android:layout_marginTop="4dp"
+                        android:clickable="true"
+                        android:focusable="true" />
+                </LinearLayout>
+
+                <!-- Dish Info Cards (2x2 Grid) -->
+                <GridLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:columnCount="2"
+                    android:rowCount="2"
+                    android:layout_marginBottom="20dp">
+
+                    <!-- Calories Card -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_columnWeight="1"
+                        android:layout_margin="6dp"
+                        android:background="@drawable/nutrition_card_background"
+                        android:orientation="vertical"
+                        android:padding="16dp"
+                        android:gravity="center">
+
+                        <ImageView
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:src="@drawable/ic_restaurant_black_24dp"
+                            android:tint="@color/error_red"
+                            android:layout_marginBottom="8dp"
+                            android:contentDescription="Calories icon" />
+
+                        <TextView
+                            android:id="@+id/text_calories_value"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="450"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/text_dark" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Cal"
+                            android:textSize="12sp"
+                            android:textColor="@color/text_gray" />
+                    </LinearLayout>
+
+                    <!-- Cuisine Card -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_columnWeight="1"
+                        android:layout_margin="6dp"
+                        android:background="@drawable/nutrition_card_background"
+                        android:orientation="vertical"
+                        android:padding="16dp"
+                        android:gravity="center">
+
+                        <ImageView
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:src="@drawable/ic_restaurant_black_24dp"
+                            android:tint="@color/primary_orange"
+                            android:layout_marginBottom="8dp"
+                            android:contentDescription="Cuisine icon" />
+
+                        <TextView
+                            android:id="@+id/text_cuisine_value"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Mediterranean"
+                            android:textSize="13sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/text_dark"
+                            android:maxLines="1"
+                            android:ellipsize="end" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Cuisine"
+                            android:textSize="12sp"
+                            android:textColor="@color/text_gray" />
+                    </LinearLayout>
+
+                    <!-- Category Card -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_columnWeight="1"
+                        android:layout_margin="6dp"
+                        android:background="@drawable/nutrition_card_background"
+                        android:orientation="vertical"
+                        android:padding="16dp"
+                        android:gravity="center">
+
+                        <ImageView
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:src="@drawable/ic_restaurant_black_24dp"
+                            android:tint="@color/success_green"
+                            android:layout_marginBottom="8dp"
+                            android:contentDescription="Category icon" />
+
+                        <TextView
+                            android:id="@+id/text_category_value"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Main"
+                            android:textSize="13sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/text_dark"
+                            android:maxLines="1"
+                            android:ellipsize="end" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Category"
+                            android:textSize="12sp"
+                            android:textColor="@color/text_gray" />
+                    </LinearLayout>
+
+                    <!-- Difficulty Card -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_columnWeight="1"
+                        android:layout_margin="6dp"
+                        android:background="@drawable/nutrition_card_background"
+                        android:orientation="vertical"
+                        android:padding="16dp"
+                        android:gravity="center">
+
+                        <ImageView
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:src="@drawable/ic_restaurant_black_24dp"
+                            android:tint="@color/food_accent"
+                            android:layout_marginBottom="8dp"
+                            android:contentDescription="Difficulty icon" />
+
+                        <TextView
+                            android:id="@+id/text_difficulty_value"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Medium"
+                            android:textSize="13sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/text_dark"
+                            android:maxLines="1"
+                            android:ellipsize="end" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Difficulty"
+                            android:textSize="12sp"
+                            android:textColor="@color/text_gray" />
+                    </LinearLayout>
+                </GridLayout>
+
+                <!-- Tab Layout -->
+                <com.google.android.material.tabs.TabLayout
+                    android:id="@+id/tab_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@color/background_white"
+                    app:tabIndicatorColor="@color/text_dark"
+                    app:tabSelectedTextColor="@color/text_dark"
+                    app:tabTextColor="@color/text_gray"
+                    app:tabMode="fixed"
+                    app:tabGravity="fill"
+                    android:layout_marginBottom="16dp">
+
+                    <com.google.android.material.tabs.TabItem
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/ingredients_tab" />
+
+                    <com.google.android.material.tabs.TabItem
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/instructions_tab" />
+                </com.google.android.material.tabs.TabLayout>
+
+                <!-- Tab Content: Ingredients -->
+                <LinearLayout
+                    android:id="@+id/layout_ingredients"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="8dp"
+                    android:visibility="visible">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="6 Item"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/text_dark"
+                        android:layout_marginBottom="12dp" />
+
+                    <!-- Ingredients will be populated dynamically -->
+                </LinearLayout>
+
+                <!-- Tab Content: Instructions -->
+                <LinearLayout
+                    android:id="@+id/layout_instructions"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="8dp"
+                    android:visibility="gone">
+
+                    <!-- Instructions will be populated dynamically -->
+                </LinearLayout>
+
+                <!-- Reviews Section -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="User Reviews"
+                    android:textStyle="bold"
+                    android:textSize="20sp"
+                    android:textColor="@color/text_dark"
+                    android:layout_marginTop="24dp"
+                    android:layout_marginBottom="12dp" />
+
+                <!-- Rating -->
+                <RatingBar
+                    android:id="@+id/rating_bar_detail"
+                    style="@style/RatingBarYellow"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:numStars="5"
+                    android:stepSize="0.5"
+                    android:layout_marginBottom="12dp" />
+
+                <!-- Comment Input -->
+                <EditText
+                    android:id="@+id/editText_comment"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Write your comment..."
+                    android:inputType="textMultiLine"
+                    android:minLines="2"
+                    android:maxLines="4"
+                    android:background="@drawable/card_selector_background"
+                    android:padding="12dp"
+                    android:layout_marginBottom="12dp" />
+
+                <!-- Submit Button -->
+                <Button
+                    android:id="@+id/button_submit_review"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Submit Review"
+                    android:backgroundTint="@color/primary_orange"
+                    android:textColor="@color/background_white"
+                    android:layout_gravity="end"
+                    android:layout_marginBottom="16dp" />
+
+                <!-- Reviews List -->
+                <LinearLayout
+                    android:id="@+id/layout_reviews"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginBottom="24dp" />
+
             </LinearLayout>
-
-            <!-- Match % -->
-            <TextView
-                android:id="@+id/text_match_percent"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Match: 0%"
-                android:textSize="16sp"
-                android:textColor="@color/primary_orange"
-                android:layout_marginBottom="8dp" />
-
-            <!-- Mô tả -->
-            <!-- 👇 GIỚI THIỆU MÓN ĂN -->
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="About this dish"
-                android:textStyle="bold"
-                android:textSize="20sp"
-                android:textColor="@color/text_dark"
-                android:layout_marginBottom="8dp" />
-
-            <LinearLayout
-                android:id="@+id/layout_about_dish"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="12dp"
-                android:background="@drawable/card_background"
-                android:layout_marginBottom="24dp">
-
-                <TextView
-                    android:id="@+id/text_dish_origin"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Origin: Vietnam"
-                    android:textColor="@color/text_dark"
-                    android:textSize="16sp"
-                    android:layout_marginBottom="6dp" />
-
-                <TextView
-                    android:id="@+id/text_dish_difficulty"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Difficulty: Intermediate"
-                    android:textColor="@color/text_dark"
-                    android:textSize="16sp"
-                    android:layout_marginBottom="6dp" />
-
-                <TextView
-                    android:id="@+id/text_dish_cook_time"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Cooking Time: 45 mins"
-                    android:textColor="@color/text_dark"
-                    android:textSize="16sp"
-                    android:layout_marginBottom="6dp" />
-
-                <TextView
-                    android:id="@+id/text_dish_servings"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Servings: 2-3 people"
-                    android:textColor="@color/text_dark"
-                    android:textSize="16sp"
-                    android:layout_marginBottom="10dp" />
-
-                <TextView
-                    android:id="@+id/text_dish_intro"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="This is a flavorful and aromatic dish, combining spices and tender chicken to create an authentic Vietnamese experience."
-                    android:textColor="@color/text_gray"
-                    android:textSize="15sp"
-                    android:lineSpacingExtra="4dp" />
-            </LinearLayout>
-
-            <!-- 🧂 Nguyên liệu -->
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Ingredients needed"
-                android:textStyle="bold"
-                android:textSize="20sp"
-                android:textColor="@color/text_dark"
-                android:layout_marginBottom="8dp" />
-
-            <LinearLayout
-                android:id="@+id/layout_ingredients"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="12dp"
-                android:background="@drawable/card_background"
-                android:layout_marginBottom="24dp" />
-
-            <!-- 🍳 Hướng dẫn nấu -->
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Instructions"
-                android:textStyle="bold"
-                android:textSize="20sp"
-                android:textColor="@color/text_dark"
-                android:layout_marginBottom="8dp" />
-
-            <LinearLayout
-                android:id="@+id/layout_instructions"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="12dp"
-                android:background="@drawable/card_background"
-                android:layout_marginBottom="24dp" />
-
-            <!-- 💬 Bình luận & đánh giá -->
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="User Reviews"
-                android:textStyle="bold"
-                android:textSize="20sp"
-                android:textColor="@color/text_dark"
-                android:layout_marginBottom="8dp" />
-
-            <!-- Rating -->
-            <RatingBar
-                android:id="@+id/rating_bar_detail"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:numStars="5"
-                android:stepSize="0.5"
-                android:layout_marginBottom="8dp" />
-
-            <!-- Ô nhập bình luận -->
-            <EditText
-                android:id="@+id/editText_comment"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Write your comment..."
-                android:inputType="textMultiLine"
-                android:minLines="2"
-                android:maxLines="4"
-                android:background="@drawable/card_selector_background"
-                android:padding="12dp"
-                android:layout_marginBottom="8dp" />
-
-            <!-- Nút gửi -->
-            <Button
-                android:id="@+id/button_submit_review"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Submit Review"
-                android:backgroundTint="@color/primary_orange"
-                android:textColor="@color/background_white"
-                android:layout_gravity="end"
-                android:layout_marginBottom="24dp" />
-
-            <!-- Danh sách review -->
-            <LinearLayout
-                android:id="@+id/layout_reviews"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="12dp"
-                android:background="@drawable/card_selector_background"
-                android:layout_marginBottom="100dp" />
-
         </LinearLayout>
     </ScrollView>
-
-</androidx.coordinatorlayout.widget.CoordinatorLayout>
+</FrameLayout>

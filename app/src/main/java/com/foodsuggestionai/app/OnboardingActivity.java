@@ -46,12 +46,17 @@ public class OnboardingActivity extends AppCompatActivity implements OnboardingS
         // ✅ Check if onboarding is already completed
         SharedPreferences prefs = getSharedPreferences("onboarding", MODE_PRIVATE);
         boolean forceRestart = getIntent().getBooleanExtra("force_restart", false);
+        boolean fromProfile = getIntent().getBooleanExtra("from_profile", false);
 
         if (!forceRestart && prefs.getBoolean("completed", false)) {
             navigateToMainActivity();
             return;
         } else if (forceRestart) {
             prefs.edit().putBoolean("completed", false).apply();
+            // Save flag to know we came from Profile
+            if (fromProfile) {
+                prefs.edit().putBoolean("return_to_profile", true).apply();
+            }
         }
 
         initializeViews();
@@ -119,8 +124,7 @@ public class OnboardingActivity extends AppCompatActivity implements OnboardingS
                     R.anim.slide_in_right,
                     R.anim.slide_out_left,
                     R.anim.slide_in_left,
-                    R.anim.slide_out_right
-            );
+                    R.anim.slide_out_right);
             transaction.replace(R.id.fragment_container, fragment);
             transaction.commit();
         }
@@ -225,8 +229,18 @@ public class OnboardingActivity extends AppCompatActivity implements OnboardingS
                 runOnUiThread(() -> {
                     SharedPreferences prefs = getSharedPreferences("onboarding", MODE_PRIVATE);
                     prefs.edit().putBoolean("completed", true).apply();
-                    Toast.makeText(OnboardingActivity.this, R.string.onboarding_complete, Toast.LENGTH_SHORT).show();
-                    navigateToMainActivityWithUpload();
+
+                    // Check if we should return to Profile
+                    boolean returnToProfile = prefs.getBoolean("return_to_profile", false);
+                    if (returnToProfile) {
+                        prefs.edit().putBoolean("return_to_profile", false).apply();
+                        Toast.makeText(OnboardingActivity.this, "Survey completed!", Toast.LENGTH_SHORT).show();
+                        navigateToMainActivityWithProfile();
+                    } else {
+                        Toast.makeText(OnboardingActivity.this, R.string.onboarding_complete, Toast.LENGTH_SHORT)
+                                .show();
+                        navigateToMainActivityWithUpload();
+                    }
                 });
             }
 
@@ -235,12 +249,22 @@ public class OnboardingActivity extends AppCompatActivity implements OnboardingS
                 runOnUiThread(() -> {
                     continueButton.setEnabled(true);
                     continueButton.setText(R.string.finish);
-                    Toast.makeText(OnboardingActivity.this, "Failed to save preferences: " + error, Toast.LENGTH_LONG).show();
+                    Toast.makeText(OnboardingActivity.this, "Failed to save preferences: " + error, Toast.LENGTH_LONG)
+                            .show();
 
                     SharedPreferences prefs = getSharedPreferences("onboarding", MODE_PRIVATE);
                     prefs.edit().putBoolean("completed", true).apply();
 
-                    new android.os.Handler().postDelayed(OnboardingActivity.this::navigateToMainActivityWithUpload, 2000);
+                    // Check if we should return to Profile
+                    boolean returnToProfile = prefs.getBoolean("return_to_profile", false);
+                    if (returnToProfile) {
+                        prefs.edit().putBoolean("return_to_profile", false).apply();
+                        new android.os.Handler().postDelayed(OnboardingActivity.this::navigateToMainActivityWithProfile,
+                                2000);
+                    } else {
+                        new android.os.Handler().postDelayed(OnboardingActivity.this::navigateToMainActivityWithUpload,
+                                2000);
+                    }
                 });
             }
         });
@@ -274,6 +298,14 @@ public class OnboardingActivity extends AppCompatActivity implements OnboardingS
     private void navigateToMainActivityWithUpload() {
         Intent intent = new Intent(this, MainActivity.class);
         intent.putExtra("navigate_to_upload_tab", true);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        finish();
+    }
+
+    private void navigateToMainActivityWithProfile() {
+        Intent intent = new Intent(this, MainActivity.class);
+        intent.putExtra("navigate_to_profile_tab", true);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(intent);
         finish();

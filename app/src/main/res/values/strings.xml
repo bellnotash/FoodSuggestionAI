@@ -1,5 +1,17 @@
 <resources>
     <string name="app_name">Food Suggestion AI</string>
+    
+    <!-- Detail Screen -->
+    <string name="ingredients_tab">Ingredients</string>
+    <string name="instructions_tab">Instructions</string>
+    <string name="view_more">View More</string>
+    <string name="view_less">View Less</string>
+    
+    <!-- Nutritional Info -->
+    <string name="carbs">carbs</string>
+    <string name="protein">proteins</string>
+    <string name="calories">Kcal</string>
+    <string name="fats">fats</string>
     <string name="title_home">Home</string>
     <string name="title_upload">Upload</string>
     <string name="title_suggestions">Suggestions</string>
@@ -60,4 +72,8 @@
     <string name="cooking_time_validation_error">Please select your cooking time preference</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+        <!-- other strings that might already be here -->
+
+        <!-- Add this line for the food image description -->
+        <string name="food_image">Image of the food item</string>
 </resources>
